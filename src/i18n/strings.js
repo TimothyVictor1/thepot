@@ -3,6 +3,10 @@
 // redesign rather than copied from thepot.se — only facts (names,
 // dates, times, venues, address, phone) are carried over as-is.
 
+// The chat bot's display name. Every string that mentions the bot is
+// built from this, so renaming it is a one-line change.
+const BOT_NAME = "The Bot";
+
 export const strings = {
   sv: {
     nav: {
@@ -58,23 +62,23 @@ export const strings = {
     },
     footer: {
       followUs: "Följ oss",
-      poweredBy: "Byggd med hjälp av Mötesstrategen — fråga den vad som helst.",
+      poweredBy: `Byggd med hjälp av ${BOT_NAME}, The Pots AI-chatt. Fråga den vad som helst.`,
     },
     widget: {
-      launcherLabel: "Öppna chatt med Mötesstrategen",
+      launcherLabel: `Öppna AI-chatten ${BOT_NAME}`,
       closeLabel: "Stäng chatten",
-      title: "Mötesstrategen",
+      title: `${BOT_NAME} - The Pots AI-chatt`,
       subtitle: "The Pot, Karlskrona & Karlshamn",
       greeting:
-        "Hej! Jag är Mötesstrategen. Fråga mig om rum, priser eller tillgänglighet — eller berätta vad du vill boka.",
+        "Hej, kul att du hittat hit! Skriv gärna en rad om vad du undrar över eller vad du skulle vilja göra här hos oss.",
       placeholder: "Skriv ett meddelande…",
       sendLabel: "Skicka meddelande",
       genericError: "Något gick fel. Kontrollera din uppkoppling och försök igen.",
       networkError: "Kunde inte nå The Pot just nu. Försök igen om en stund.",
       languageNote:
-        "Det här styr bara den här menyn — Mötesstrategen svarar alltid på det språk du skriver på.",
-      badgeRing: "FRÅGA MÖTESSTRATEGEN",
-      typing: "Mötesstrategen skriver…",
+        `Det här styr bara den här menyn. ${BOT_NAME} svarar alltid på det språk du skriver på.`,
+      badgeRing: `FRÅGA ${BOT_NAME}`.toUpperCase(),
+      typing: `${BOT_NAME} skriver…`,
       summaryLabel: "Sammanfattning",
     },
   },
@@ -133,23 +137,23 @@ export const strings = {
     },
     footer: {
       followUs: "Follow us",
-      poweredBy: "Built with help from Mötesstrategen — ask it anything.",
+      poweredBy: `Built with help from ${BOT_NAME}, The Pot's AI chat. Ask it anything.`,
     },
     widget: {
-      launcherLabel: "Open chat with Mötesstrategen",
+      launcherLabel: `Open ${BOT_NAME} AI chat`,
       closeLabel: "Close the chat",
-      title: "Mötesstrategen",
+      title: `${BOT_NAME} - The Pot's AI chat`,
       subtitle: "The Pot, Karlskrona & Karlshamn",
       greeting:
-        "Hi! I'm Mötesstrategen. Ask me about rooms, pricing or availability — or tell me what you'd like to book.",
+        "Hi, great that you found us! Feel free to write a line about what you're wondering or what you'd like to do here with us.",
       placeholder: "Type a message…",
       sendLabel: "Send message",
       genericError: "Something went wrong. Check your connection and try again.",
       networkError: "Couldn't reach The Pot right now. Try again in a moment.",
       languageNote:
-        "This only changes this menu — Mötesstrategen always replies in whatever language you write in.",
-      badgeRing: "ASK MÖTESSTRATEGEN",
-      typing: "Mötesstrategen is typing…",
+        `This only changes this menu. ${BOT_NAME} always replies in the language you write in.`,
+      badgeRing: `ASK ${BOT_NAME}`.toUpperCase(),
+      typing: `${BOT_NAME} is typing…`,
       summaryLabel: "Summary",
     },
   },
