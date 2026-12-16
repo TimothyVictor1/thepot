@@ -3,7 +3,7 @@ import { Aperture, X, Send, Check } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 /**
- * Mötesstrategen (via Gemini, temporarily) writes plain Markdown —
+ * The Bot (Claude, via the n8n backend) writes plain Markdown —
  * **bold**, `* bullet` lines — same as any chat model does by default.
  * The widget has no reason to show those characters literally, so this
  * renders the handful of patterns that actually show up in booking
@@ -152,6 +152,18 @@ export default function ChatWidget({ isOpen, onOpenChange }) {
   const [error, setError] = useState(null);
   const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
 
+  // The greeting is created once on mount. If the visitor switches language
+  // before writing anything, swap it for the greeting in the new language.
+  // Once they have sent a message, the history is left as it is.
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length !== 1 || prev[0].role !== "assistant") return prev;
+      const greeting = t("widget.greeting");
+      if (prev[0].text === greeting) return prev;
+      return [{ ...prev[0], text: greeting }];
+    });
+  }, [lang, t]);
+
   const sessionIdRef = useRef(
     "web-" + Math.random().toString(36).slice(2) + Date.now().toString(36)
   );
@@ -269,7 +281,16 @@ export default function ChatWidget({ isOpen, onOpenChange }) {
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <p className="font-display text-[15px] font-bold leading-tight text-potink">
-                {t("widget.title")}
+                {/* On narrow screens, wrap at " - " rather than inside
+                    "AI-chatt". */}
+                {t("widget.title")
+                  .split(" - ")
+                  .map((part, i) => (
+                    <Fragment key={i}>
+                      {i > 0 && " - "}
+                      <span className="whitespace-nowrap">{part}</span>
+                    </Fragment>
+                  ))}
               </p>
               <p className="text-xs leading-tight text-potmuted">
                 {t("widget.subtitle")}
